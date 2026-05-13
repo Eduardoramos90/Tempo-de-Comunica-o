@@ -1,0 +1,24 @@
+import serial
+import time
+
+a = serial.Serial("COM7",115200)
+
+time.sleep(2)
+
+n = 1
+
+while True:
+
+    x = time.perf_counter()
+
+    a.write(b"x")
+
+    a.read()
+
+    y = time.perf_counter()
+
+    t = (y-x)*1000
+
+    print(f"[{n:04}] Latência: {t:8.3f} ms")
+
+    n += 1
